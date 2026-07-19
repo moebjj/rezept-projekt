@@ -16,17 +16,22 @@ rezepte = [
     }
 ]
 
+def finde_kochbare_rezepte(rezepte, zuhause):
+    for rezept in rezepte:
+        fehlende_zutaten = []
+        for zutat in rezept["zutaten"]:
+            if zutat not in zuhause: 
+                fehlende_zutaten.append(zutat)
+
+        if len(fehlende_zutaten) == 0:
+            print(rezept["name"], "- KOMPLETT KOCHBAR")
+        else:
+            print(rezept["name"], "- es fehlt:", fehlende_zutaten)
+            
 zuhause = ["Eier", "Tomaten", "Zwiebeln", "Paprika", "Kreuzkümmel", "Reis", "Knoblauch"]
 
-for rezept in rezepte:
-    fehlende_zutaten = []
-    for zutat in rezept["zutaten"]:
-        if zutat not in zuhause:
-            fehlende_zutaten.append(zutat)
+finde_kochbare_rezepte(rezepte, zuhause)    
 
-    if len(fehlende_zutaten) == 0:
-        print(rezept["name"], "- KOMPLETT KOCHBAR")
-    else:
-        print(rezept["name"], "- es fehlt:", fehlende_zutaten)
-
-
+print("\n--- Andere Zutaten zuhause ---")
+zuhause_2 = ["rote Linsen", "Zwiebeln", "Karotten", "Zitrone", "Kreuzkümmel"]
+finde_kochbare_rezepte(rezepte, zuhause_2)
